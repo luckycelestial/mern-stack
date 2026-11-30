@@ -5,6 +5,7 @@ const registerUser = async (req, res) => {
     const { name, email, password, age } = req.body;
 
     const user = new User({
+      
       name,
       email,
       password,
