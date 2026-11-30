@@ -23,6 +23,6 @@ const registerUser = async (req, res) => {
       data: error,
     });
   }
-};
+}; 
 
 module.exports = { registerUser };
