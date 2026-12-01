@@ -1,6 +1,7 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Admin from './pages/admin/Admin.jsx'
 import AdminDashboard from './pages/admin/Dashboard.jsx'
+import AdminProfile from './pages/admin/Profile.jsx'
 import Details from './pages/admin/Details.jsx'
 import Student from './pages/student/Student.jsx'
 import StudentDashboard from './pages/student/Dashboard.jsx'
@@ -19,6 +20,7 @@ function App() {
         <Route path="/admin" element={<Admin />} >
           <Route path="dashboard" element={<AdminDashboard />} />
           <Route path="details" element={<Details />} />
+          <Route path="profiles" element={<AdminProfile />} />
         </Route>
 
         <Route path="/student" element={<Student />} >

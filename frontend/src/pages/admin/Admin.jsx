@@ -10,7 +10,7 @@ export default function Admin({ ref, ...props }) {
             <Link to="/admin/dashboard">Dashboard</Link>
             </div>
             <Link to="/admin/details">Details</Link>
-            <Link to="/admin/profiles">Profie</Link>
+            <Link to="/admin/profiles">Profile</Link>
         </nav>
         <Outlet />
         </div>
