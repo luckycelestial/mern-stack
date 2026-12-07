@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import { jwtDecode } from "jwt-decode";
+import API from "../components/FormSchema/api";
 
 function Login() {
   const navigate = useNavigate();
@@ -16,19 +17,28 @@ function Login() {
     try {
       console.log("Sending login data:", logindata);
 
-      const response = await axios.post(
-        "http://localhost:5001/api/users/login",
-        logindata
-      );
+      const response = await API.post("/api/auth/login", logindata);
 
       console.log("Login Response:", response.data);
 
-      if (response.data.success) {
+      if (response.data.success && response.data.token) {
+        const token = response.data.token;
+        localStorage.setItem("token", token);
+
+        const decoded = jwtDecode(token);
+        console.log("Decoded JWT:", decoded);
+
         alert("Successful Login");
 
-        navigate("/student/dashboard", {
-          state: response.data.data,
-        });
+        if (decoded.role === "admin") {
+          navigate("/admin/dashboard", {
+            state: response.data.data,
+          });
+        } else {
+          navigate("/student/dashboard", {
+            state: response.data.data,
+          });
+        }
       }
     } catch (error) {
       console.log("Error:", error);

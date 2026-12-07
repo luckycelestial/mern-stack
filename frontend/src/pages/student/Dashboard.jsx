@@ -2,7 +2,9 @@ export default function Dashboard({ ref, ...props }) {
     
 
     return (
-        <>student dashboard
-        </>
+        <div>
+            student dashboard
+
+        </div>
     );
 }
